@@ -74,7 +74,7 @@ test("pricing and conditions match issue 11", async () => {
   for (const price of ["$99/mo", "$159/mo", "$129", "$149", "$169", "$179", "$209", "$239", "$279", "$319", "$399/mo", "$449/mo", "$499/mo", "$195", "$350", "$550/day", "$250/day", "$150/job", "$450", "$75", "$95", "$85 / $95 / $110"]) {
     assert.ok(html.includes(price), `missing ${price}`);
   }
-  assert.match(html, /<h3>Custom care plans<\/h3><p>Need something beyond our standard service plans\? We’re happy to tailor a plan to your vessel, schedule, and individual needs\.<\/p>/);
+  assert.match(html, /<h3>Custom care plans<\/h3><p>Need something beyond our standard service plans\? We’re happy to tailor a plan to your vessel, schedule, and needs\.<\/p>/);
   assert.match(html, /10%/);
   assert.match(html, /month-to-month/i);
   assert.match(html, /Owners pay fuel, moorage, and yard charges/i);
