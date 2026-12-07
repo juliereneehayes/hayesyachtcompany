@@ -1,0 +1,8 @@
+canonical_origin: https://hayesyachtcompany.com
+exclude:
+  - AGENTS.md
+  - README.md
+  - assets/qr/README.md
+  - docs/
+  - prototype/
+  - tests/

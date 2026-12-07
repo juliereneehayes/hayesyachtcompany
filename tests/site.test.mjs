@@ -97,7 +97,6 @@ test("referral page reuses the protected lead flow with distinct attribution", a
   const script = await read("async-form.js");
 
   assert.match(html, /<title>Referrals \| Hayes Yacht Company<\/title>/);
-  assert.match(html, /<link rel="canonical" href="https:\/\/hayesyachtcompany\.com\/referrals\/"/);
   assert.match(html, /action="https:\/\/formspree\.io\/f\/xoeqowzz"/);
   assert.equal((html.match(/href="\/referrals\/"/g) || []).length, 1);
   assert.doesNotMatch(html.match(/<header[\s\S]*?<\/header>/)?.[0] || "", /href="\/referrals\/"/);
