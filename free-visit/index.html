@@ -1,3 +1,6 @@
+---
+indexable: true
+---
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -5,7 +8,7 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-SPS95WR4FC"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-SPS95WR4FC");</script>
     <title>Request Your Free First Visit | Hayes Yacht Company</title>
     <meta name="description" content="Request one complimentary first boat visit and photo report for your 30–60 ft boat in the Seattle area." />
-    <link rel="canonical" href="https://hayesyachtcompany.com/free-visit" />
+    {% include search-metadata.html %}
     <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css?v=20261013-1" /><link rel="icon" type="image/png" href="/images/favicon.png" />
   </head>
@@ -23,7 +26,7 @@
         </div>
 
         <form class="service-form lead-form" id="free-visit-request" action="https://formspree.io/f/xoeqowzz" method="POST" aria-describedby="free-visit-required free-visit-status free-visit-privacy" data-async-form data-ga-method="free_first_visit_form" data-form-error-message="Your information is still here, so you can try again. If you continue to have trouble, email info@hayesyacht.com directly.">
-          <input type="hidden" name="subject" value="Free first visit request from {{ name }}" /><input type="hidden" name="inquiry_type" value="free_first_visit" />
+          <input type="hidden" name="subject" value="Free first visit request from {% raw %}{{ name }}{% endraw %}" /><input type="hidden" name="inquiry_type" value="free_first_visit" />
           <input type="hidden" name="utm_source" value="direct" /><input type="hidden" name="utm_medium" value="none" /><input type="hidden" name="utm_campaign" value="free_first_visit" /><input type="hidden" name="utm_term" value="" /><input type="hidden" name="utm_content" value="" />
           <p class="form-note" id="free-visit-required">Fields marked <span class="required-marker" aria-hidden="true">*</span> are required.</p>
           <div class="form-grid">

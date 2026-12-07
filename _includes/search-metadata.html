@@ -1,0 +1,4 @@
+<link rel="canonical" href="{{ page.url | prepend: site.canonical_origin | xml_escape }}" />
+{%- if jekyll.environment != 'production' or page.indexable != true %}
+    <meta name="robots" content="noindex" />
+{%- endif -%}

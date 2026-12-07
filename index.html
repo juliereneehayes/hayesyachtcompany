@@ -1,3 +1,6 @@
+---
+indexable: true
+---
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -7,7 +10,7 @@
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-SPS95WR4FC");</script>
     <title>Hayes Yacht Company | Captain-Led Yacht Care in Seattle</title>
     <meta name="description" content="Captain-led boat checks, deliveries, and readiness support for 30–60 ft boats in Seattle and Puget Sound." />
-    <link rel="canonical" href="https://hayesyachtcompany.com/" />
+    {% include search-metadata.html %}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
@@ -66,7 +69,7 @@
       <section class="section container" id="contact" aria-labelledby="contact-title"><div class="contact-panel">
         <div class="contact-panel__intro"><p class="eyebrow">Service inquiry</p><h2 id="contact-title">Ask about a care plan</h2><p>Tell us about your boat and what kind of support would help. We’ll follow up to discuss fit, availability, and next steps.</p><div class="contact-details" role="group" aria-label="Direct contact information"><p><strong>Phone:</strong> <a href="tel:+12069020064">(206) 902-0064</a></p><p><strong>Email:</strong> <a href="mailto:info@hayesyacht.com">info@hayesyacht.com</a></p></div></div>
         <form class="service-form" id="service-request" action="https://formspree.io/f/xoeqowzz" method="POST" aria-describedby="required-note service-request-status" data-async-form data-ga-method="contact_form" data-form-error-message="Your information is still here, so you can try again. If you continue to have trouble, email info@hayesyacht.com directly.">
-          <input type="hidden" name="subject" value="New HYC care plan inquiry from {{ name }}" /><input type="hidden" name="inquiry_type" value="care_plan" />
+          <input type="hidden" name="subject" value="New HYC care plan inquiry from {% raw %}{{ name }}{% endraw %}" /><input type="hidden" name="inquiry_type" value="care_plan" />
           <p class="form-note" id="required-note">Fields marked <span class="required-marker" aria-hidden="true">*</span> are required.</p>
           <div class="form-grid">
             <div class="form-field"><label for="name">Name <span class="required-marker" aria-hidden="true">*</span></label><input id="name" name="name" type="text" autocomplete="name" required /></div>

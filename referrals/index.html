@@ -1,3 +1,6 @@
+---
+indexable: false
+---
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -5,7 +8,7 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-SPS95WR4FC"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-SPS95WR4FC");</script>
     <title>Referrals | Hayes Yacht Company</title>
     <meta name="description" content="Been referred to Hayes Yacht Company? Tell us about your boat and discover captain-led yacht care in Seattle and Puget Sound." />
-    <link rel="canonical" href="https://hayesyachtcompany.com/referrals/" />
+    {% include search-metadata.html %}
     <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css?v=20261013-1" /><link rel="icon" type="image/png" href="/images/favicon.png" />
   </head>
@@ -23,7 +26,7 @@
         </div>
 
         <form class="service-form lead-form" id="referral-request" action="https://formspree.io/f/xoeqowzz" method="POST" aria-labelledby="referral-form-title" aria-describedby="referral-required referral-status referral-privacy" data-async-form data-ga-method="referral_form" data-ga-event="referral_submit" data-ga-lead-type="referral" data-form-error-message="Your information is still here, so you can try again. If you continue to have trouble, email info@hayesyacht.com directly.">
-          <input type="hidden" name="subject" value="Referral inquiry from {{ name }}" /><input type="hidden" name="inquiry_type" value="referral" />
+          <input type="hidden" name="subject" value="Referral inquiry from {% raw %}{{ name }}{% endraw %}" /><input type="hidden" name="inquiry_type" value="referral" />
           <input type="hidden" name="utm_source" value="direct" /><input type="hidden" name="utm_medium" value="none" /><input type="hidden" name="utm_campaign" value="referral_program" /><input type="hidden" name="utm_term" value="" /><input type="hidden" name="utm_content" value="" />
           <h2 id="referral-form-title">Tell Us About Your Boat</h2>
           <p class="form-note" id="referral-required">Fields marked <span class="required-marker" aria-hidden="true">*</span> are required.</p>

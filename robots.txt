@@ -1,0 +1,7 @@
+---
+---
+User-agent: *
+Disallow:
+{% if jekyll.environment == 'production' -%}
+Sitemap: {{ site.canonical_origin }}/sitemap.xml
+{% endif -%}
