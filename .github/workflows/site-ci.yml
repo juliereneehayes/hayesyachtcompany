@@ -1,0 +1,58 @@
+name: Site CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    name: SEO artifacts and regressions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PAGES_REPO_NWO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        with:
+          ruby-version: '3.3.4'
+
+      - name: Install GitHub Pages build tools
+        run: |
+          pages_toolchain="$RUNNER_TEMP/pages-toolchain"
+          mkdir -p "$pages_toolchain"
+          export BUNDLE_GEMFILE="$pages_toolchain/Gemfile"
+          export BUNDLE_PATH="$pages_toolchain/gems"
+          printf 'source "https://rubygems.org"\ngem "github-pages", "232"\n' > "$BUNDLE_GEMFILE"
+          bundle install
+          printf 'BUNDLE_GEMFILE=%s\nBUNDLE_PATH=%s\n' "$BUNDLE_GEMFILE" "$BUNDLE_PATH" >> "$GITHUB_ENV"
+
+      - name: Build and validate production artifact
+        env:
+          JEKYLL_ENV: production
+        run: |
+          bundle exec github-pages build --source "$GITHUB_WORKSPACE" --destination "$RUNNER_TEMP/pages-production"
+          python3 tests/check_seo.py "$RUNNER_TEMP/pages-production" production
+
+      - name: Build and validate preview artifact
+        env:
+          JEKYLL_ENV: development
+        run: |
+          bundle exec github-pages build --source "$GITHUB_WORKSPACE" --destination "$RUNNER_TEMP/pages-preview"
+          python3 tests/check_seo.py "$RUNNER_TEMP/pages-preview" preview
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+
+      - name: Run site and prototype regression tests
+        env:
+          PROVIDER_MODE: mock
+        run: node --test tests/site.test.mjs prototype/signwell-phase1/tests/*.test.mjs prototype/signwell-phase2/tests/*.test.mjs

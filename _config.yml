@@ -4,5 +4,6 @@ exclude:
   - README.md
   - assets/qr/README.md
   - docs/
+  - output/
   - prototype/
   - tests/

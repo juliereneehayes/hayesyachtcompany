@@ -17,6 +17,22 @@ MARKETING_ROUTES = {
     "/services/dock-watch/",
     "/services/dock-watch-plus/",
 }
+REFERRAL_ROUTE = "/referrals/"
+PUBLIC_ASSETS = {
+    "CNAME",
+    "assets/qr/free-first-visit-qr.png",
+    "assets/qr/free-first-visit-qr.svg",
+    "assets/qr/referrals-qr.png",
+    "assets/qr/referrals-qr.svg",
+    "async-form.js",
+    "images/favicon.png",
+    "images/hayes-founders.webp",
+    "images/hayes-yacht-company-logo.png",
+    "images/seattle-yacht-services.jpg",
+    "images/service-area-placeholder.jpg",
+    "styles.css",
+}
+PAGES_THEME_ASSETS = {"assets/css/style.css"}
 
 
 class PageMetadata(HTMLParser):
@@ -39,8 +55,18 @@ class PageMetadata(HTMLParser):
 
 
 def check_build(directory, production):
-    for path in ("docs", "prototype", "tests", "assets/qr/README.html"):
-        assert not (directory / path).exists(), f"Unexpected published path: {path}"
+    expected_pages = {route.lstrip("/") + "index.html" for route in MARKETING_ROUTES | {REFERRAL_ROUTE}}
+    required = expected_pages | PUBLIC_ASSETS | {"robots.txt", "sitemap.xml"}
+    published = set()
+    for path in directory.rglob("*"):
+        assert not path.is_symlink(), f"Unexpected symlink in artifact: {path}"
+        if path.is_file():
+            published.add(path.relative_to(directory).as_posix())
+
+    missing = required - published
+    unexpected = published - required - PAGES_THEME_ASSETS
+    assert not missing, f"Missing public files: {', '.join(sorted(missing))}"
+    assert not unexpected, f"Unexpected public files: {', '.join(sorted(unexpected))}"
 
     pages = {}
     for file in directory.rglob("*.html"):
@@ -51,9 +77,8 @@ def check_build(directory, production):
         assert metadata.canonicals == [ORIGIN + route], f"Unexpected canonical for {route}"
         pages[route] = metadata
 
-    assert MARKETING_ROUTES <= pages.keys(), "A public marketing page is missing"
-    assert pages["/referrals/"].noindex, "The referral campaign must stay out of search"
-    for route in ("/", "/free-visit/", "/referrals/"):
+    assert pages[REFERRAL_ROUTE].noindex, "The referral campaign must stay out of search"
+    for route in ("/", "/free-visit/", REFERRAL_ROUTE):
         assert any("{{ name }}" in subject for subject in pages[route].form_subjects), route
 
     root = ElementTree.parse(directory / "sitemap.xml").getroot()
@@ -77,7 +102,7 @@ def check_build(directory, production):
         assert all(metadata.noindex for metadata in pages.values()), "Preview HTML must have noindex"
         assert not locations, "Preview sitemap must be empty"
     assert robots == expected_robots, "Unexpected crawler rules"
-    print(f"Checked {len(pages)} pages and {len(locations)} sitemap URLs in {directory}")
+    print(f"Checked {len(published)} published files, {len(pages)} pages, and {len(locations)} sitemap URLs in {directory}")
 
 
 if __name__ == "__main__":
